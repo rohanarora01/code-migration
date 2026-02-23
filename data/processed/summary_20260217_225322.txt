@@ -1,0 +1,20 @@
+AGENT 2 EXECUTION SUMMARY
+==================================================
+
+Generated: 2026-02-17T22:53:22.173450
+KPIs Processed: 35
+Valid KPIs: 35
+Tables: 27
+Relationships: 351
+Transformations: 76
+
+Output Files:
+  package: data\processed\powerbi_package_20260217_225322.json
+  package_latest: data\processed\powerbi_package_latest.json
+  flat_kpis: data\processed\translated_kpis_sql_flat.json
+  tmsl: data\processed\model_20260217_225322.tmsl.json
+  csv: data\processed\measures_import.csv
+  transformations: data\processed\processed_transformations.json
+  transformations_sql: data\processed\transformations_20260217_225322.sql
+  model_sql: data\processed\data_model_20260217_225322.sql
+  model_json: data\processed\data_model_sql.json

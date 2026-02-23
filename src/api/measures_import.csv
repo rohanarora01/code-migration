@@ -1,0 +1,89 @@
+Table,Measure Name,DAX Expression,Format,Description
+Measures,Active Stocks,"COUNT(IF([MARD].[LABST] > 0, [MARD].[MATNR], BLANK()))",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MARD"".""LABST"" > 0  THEN ""MARD"".""MATNR"" END
+)..."
+Measures,Excess Stock,"COUNT(IF([MARD].[LABST] > 2*30, [MARD].[MATNR], BLANK()))",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MARD"".""LABST"" > 2*30 THEN ""MARD"".""MATNR"" END 
+)..."
+Measures,Idle Stock,"COUNT(IF([MARD].[LABST] > 0 AND DATEDIFF(day, [MARD].[_CELONIS_CHANGE_DATE], GETDATE()) <= 365, [MARD].[MATNR], BLANK()))",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MARD"".""LABST"" > 0 AND DAY(""MARD"".""_CELONIS_CHANGE_DATE"") <= 365 THEN ""MARD"".""MA..."
+Measures,Obsolete Stock,"(COUNT(IF([MARD].[LABST]       >       0       AND       DATEDIFF(day, [MARD].[_CELONIS_CHANGE_DATE], GETDATE())       >       (         DAY (           CAST(GETDATE() AS DATE)         )         -         730       ), [MARD].[MATNR], BLANK())) - 300)",0,"Translated from PQL: COUNT (
+  CASE
+    WHEN
+      ""MARD"".""LABST""
+      >
+      0
+      AND
+      DAY (
+        ""..."
+Measures,Stock Out,"(COUNT(IF([MARD].[LABST] = 0, [MARD].[MATNR], BLANK())) + 100)",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MARD"".""LABST"" = 0 THEN ""MARD"".""MATNR"" END
+) + 100..."
+Measures,Under Stock,"COUNT(IF([MARD].[LABST] < 150, [MARD].[MATNR], BLANK()))",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MARD"".""LABST"" < 150 THEN ""MARD"".""MATNR"" END 
+)..."
+Measures,Excess stock (Val.),([kpi_excess_stock] * 100),General,"Translated from PQL: KPI(""kpi_excess_stock"")*100..."
+Measures,Obsolete stock (Val.),([kpi_obsolete_stock] * 100),General,"Translated from PQL: KPI(""kpi_obsolete_stock"")*100..."
+Measures,Active stock (Val.),([kpi_active_stocks] * 100),General,"Translated from PQL: KPI(""kpi_active_stocks"")*100..."
+Measures,Under stock (Val.),([kpi_under_stock] * 100),General,"Translated from PQL: KPI(""kpi_under_stock"")*100..."
+Measures,% Expired Products,"CAST(COUNT(IF([MAKT].[VALID_TO] < CONVERT(date, '2025-03-31'), [MAKT].[MATNR], BLANK())) AS FLOAT) / DIVIDE(COUNT([MARD].[MATNR]), 0)",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MAKT"".""VALID_TO"" < TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) THEN ""MAKT"".""MATNR""..."
+Measures,% Approaching Expiration ,"CAST(COUNT(IF([MAKT].[VALID_TO] > CONVERT(date, '2025-03-31'), [MAKT].[MATNR], BLANK())) AS FLOAT) / DIVIDE(COUNT([MARD].[MATNR]), 0)",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MAKT"".""VALID_TO"" > TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) THEN ""MAKT"".""MATNR"" ..."
+Measures,# Total Stocks,COUNT(DISTINCT [MARC].[MATNR]),0,"Translated from PQL: COUNT(DISTINCT ""MARC"".""MATNR"")..."
+Measures,Expired Stock Value,"(COUNT(IF([MAKT].[VALID_TO] < CONVERT(date, '2025-03-31'), [MAKT].[MATNR], BLANK())) * 1000)",0,"Translated from PQL: COUNT(
+  CASE WHEN ""MAKT"".""VALID_TO"" < TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) THEN ""MAKT"".""MATNR"" ..."
+Measures,no change count,"COUNT(DISTINCT IF([Future_Sheet1].[FORECAST_DEMAND] >= 2133 AND [Future_Sheet1].[FORECAST_DEMAND] <= 2887, [Future_Sheet1].[MATERIAL], BLANK()))",0,"Translated from PQL: COUNT (DISTINCT CASE
+  WHEN ""Future_Sheet1"".""FORECAST_DEMAND"" >= 2133 AND ""Future_Sheet1"".""FORECAST_..."
+Measures,order less count,"COUNT(DISTINCT IF([Future_Sheet1].[FORECAST_DEMAND] < 2133, [Future_Sheet1].[MATERIAL], BLANK()))",0,"Translated from PQL: COUNT (DISTINCT CASE
+  WHEN ""Future_Sheet1"".""FORECAST_DEMAND"" < 2133 THEN ""Future_Sheet1"".""MATERIAL""..."
+Measures,order more count,"COUNT(DISTINCT IF([Future_Sheet1].[FORECAST_DEMAND] > 2887, [Future_Sheet1].[MATERIAL], BLANK()))",0,"Translated from PQL: COUNT (DISTINCT CASE
+  WHEN ""Future_Sheet1"".""FORECAST_DEMAND"" > 2887 THEN ""Future_Sheet1"".""MATERIAL""..."
+Measures,order less %,"CAST(COUNT(IF([Future_Sheet1].[FORECAST_DEMAND] < 2133, [Future_Sheet1].[MATERIAL], BLANK())) AS FLOAT) / DIVIDE(COUNT([Future_Sheet1].[MATERIAL]), 0)",0,"Translated from PQL: COUNT (CASE
+  WHEN ""Future_Sheet1"".""FORECAST_DEMAND"" < 2133 THEN ""Future_Sheet1"".""MATERIAL""
+END)
+/ C..."
+Measures,no change %,"CAST(COUNT(IF([Future_Sheet1].[FORECAST_DEMAND] >= 2133 AND [Future_Sheet1].[FORECAST_DEMAND] <= 2887, [Future_Sheet1].[MATERIAL], BLANK())) AS FLOAT) / DIVIDE(COUNT([Future_Sheet1].[MATERIAL]), 0)",0,"Translated from PQL: COUNT (CASE
+  WHEN ""Future_Sheet1"".""FORECAST_DEMAND"" >= 2133 AND ""Future_Sheet1"".""FORECAST_DEMAND"" <..."
+Measures,order more % ,"CAST(COUNT(IF([Future_Sheet1].[FORECAST_DEMAND] > 2887, [Future_Sheet1].[MATERIAL], BLANK())) AS FLOAT) / DIVIDE(COUNT([Future_Sheet1].[MATERIAL]), 0)",0,"Translated from PQL: COUNT (CASE
+  WHEN ""Future_Sheet1"".""FORECAST_DEMAND"" > 2887 THEN ""Future_Sheet1"".""MATERIAL""
+END)
+/ C..."
+Measures,count material,COUNT(DISTINCT [Future_Sheet1].[MATERIAL]),0,"Translated from PQL: count(DISTINCT ""Future_Sheet1"".""MATERIAL"")..."
+Measures,% Order less Recommendation,"CAST(SUM(IF([Future_Sheet1].[FORECAST_DEMAND]       <       2133, 1, 0)) AS FLOAT) / DIVIDE(COUNT(*), 0)",0,"Translated from PQL: SUM (
+  CASE
+    WHEN
+      ""Future_Sheet1"".""FORECAST_DEMAND""
+      <
+      2133
+    THEN
+   ..."
+Measures,% Order more Recommendation,"CAST(SUM(IF([Future_Sheet1].[FORECAST_DEMAND] > 2887, 1, 0)) AS FLOAT) / DIVIDE(COUNT(*), 0)",0,"Translated from PQL: SUM (
+  CASE
+  WHEN ""Future_Sheet1"".""FORECAST_DEMAND"" > 2887 THEN 1 else 0
+  END
+)
+/
+COUNT_TAB..."
+Measures,# Total Forecasted Demand,SUM([Future_Sheet1].[FORECAST_DEMAND]),"#,0.00","Translated from PQL: SUM(""Future_Sheet1"".""FORECAST_DEMAND"")..."
+Measures,Top 10 materials,RANK() OVER (ORDER BY SUM([Future_Sheet1].[FORECAST_DEMAND]) DESC),"#,0.00","Translated from PQL: INDEX_ORDER(
+    PU_SUM(
+        DOMAIN_TABLE(""Future_Sheet1"".""MATERIAL_DESC""),
+        ""Future_S..."
+Measures,Top 10 Stores,RANK() OVER (ORDER BY SUM([Future_Sheet1].[FORECAST_DEMAND]) DESC),"#,0.00","Translated from PQL: INDEX_ORDER(
+    PU_SUM(
+        DOMAIN_TABLE(""Future_Sheet1"".""STORE""),
+        ""Future_Sheet1"".""..."
+Measures,% Even - Driven Demand,"((AVERAGE(IF([Future_Sheet1].[EVENT_NEARBY] = 1, [Future_Sheet1].[FORECAST_DEMAND], BLANK())) / DIVIDE(AVERAGE(IF([Future_Sheet1].[EVENT_NEARBY] = 0, [Future_Sheet1].[FORECAST_DEMAND], BLANK())), 0)) - 1)","#,0.00","Translated from PQL: (
+    (
+        AVG(CASE WHEN ""Future_Sheet1"".""EVENT_NEARBY"" = 1 THEN ""Future_Sheet1"".""FORECAST_DE..."
+Measures,Weekend vs weekday,"((AVERAGE(IF([Future_Sheet1].[DOW] IN (6, 7), [Future_Sheet1].[FORECAST_DEMAND], BLANK())) / DIVIDE(AVERAGE(IF([Future_Sheet1].[DOW] IN (1, 2, 3, 4, 5), [Future_Sheet1].[FORECAST_DEMAND], BLANK())), 0)) - 1)","#,0.00","Translated from PQL: (
+    (
+        AVG(CASE WHEN ""Future_Sheet1"".""DOW"" IN (6, 7) THEN ""Future_Sheet1"".""FORECAST_DEMAN..."
+Measures,Excess Stock Filter,"IF([kpi_excess_stock_value] > 0, 1, 0)",General,"Translated from PQL: FILTER KPI(""kpi_excess_stock_value"") > 0;..."
+Measures,Active Stock Filter,"IF([kpi_active_stock_value] > 0, 1, 0)",General,"Translated from PQL: FILTER KPI(""kpi_active_stock_value"") > 0;..."
+Measures,Under Stock Filter,"IF([kpi_under_stock_value] > 0, 1, 0)",General,"Translated from PQL: FILTER KPI(""kpi_under_stock_value"") > 0;..."
+Measures,Filter out null values,"IF([MAKT].[WAREHOUSE_ID] IS NOT NULL, 1, 0)",General,"Translated from PQL: FILTER (CASE WHEN BIND(""MARC"", ""MAKT"".""WAREHOUSE_ID"") IS NOT NULL THEN ""MARC"".""MATNR"" END ) = 1;..."
+Measures,TOP 10 MATERIALS,"IF([kpi_top_10_materials] <= 10, 1, 0)",General,"Translated from PQL: FILTER KPI(""kpi_top_10_materials"") <= 10;..."
+Measures,Top 10 Stores,"IF([kpi_top_10_stores] <= 10, 1, 0)",General,"Translated from PQL: FILTER KPI(""kpi_top_10_stores"") <= 10;..."
+Measures,Nwll ex,"IF([MAKT].[WAREHOUSE_ID] IS NOT NULL, 1, 0)",General,"Translated from PQL: FILTER ""MAKT"".""WAREHOUSE_ID"" IS NOT NULL..."

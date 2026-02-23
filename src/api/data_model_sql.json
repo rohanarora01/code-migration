@@ -1,0 +1,380 @@
+{
+  "data_model_id": "8b667e87-6346-46be-86b4-1e162025b344",
+  "data_model_name": "test:perspective_custom_TestPerspective",
+  "tables": [
+    {
+      "table_name": "t_o_custom_StockManagement",
+      "sql_definition": "-- Table: t_o_custom_StockManagement",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "MaterialNumber",
+          "data_type": "Unknown",
+          "is_key": false
+        },
+        {
+          "name": "Stores",
+          "data_type": "Unknown",
+          "is_key": false
+        },
+        {
+          "name": "WarehouseID",
+          "data_type": "Unknown",
+          "is_key": false
+        },
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        },
+        {
+          "name": "StoreDelivery_ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_DeliverAtTheStoreSD",
+      "sql_definition": "-- Table: t_e_custom_DeliverAtTheStoreSD",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_FDPsd",
+      "sql_definition": "-- Table: t_e_custom_FDPsd",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_LastOnDockPA",
+      "sql_definition": "-- Table: t_e_custom_LastOnDockPA",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_ExitSiteSD",
+      "sql_definition": "-- Table: t_e_custom_ExitSiteSD",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_DriverAvailable",
+      "sql_definition": "-- Table: t_e_custom_DriverAvailable",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_PlannedDeparture",
+      "sql_definition": "-- Table: t_e_custom_PlannedDeparture",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_SendFDR",
+      "sql_definition": "-- Table: t_e_custom_SendFDR",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_OrderIntegration",
+      "sql_definition": "-- Table: t_e_custom_OrderIntegration",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_DriverVisible",
+      "sql_definition": "-- Table: t_e_custom_DriverVisible",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_o_custom_StoreDelivery",
+      "sql_definition": "-- Table: t_o_custom_StoreDelivery",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_StartLoadingSD",
+      "sql_definition": "-- Table: t_e_custom_StartLoadingSD",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_TripReceived",
+      "sql_definition": "-- Table: t_e_custom_TripReceived",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_EndLoadingSD",
+      "sql_definition": "-- Table: t_e_custom_EndLoadingSD",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_o_custom_PickingActivities",
+      "sql_definition": "-- Table: t_o_custom_PickingActivities",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_EndPickingManualDate",
+      "sql_definition": "-- Table: t_e_custom_EndPickingManualDate",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_EstArrivalStore",
+      "sql_definition": "-- Table: t_e_custom_EstArrivalStore",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_DeliverAtTheStore",
+      "sql_definition": "-- Table: t_e_custom_DeliverAtTheStore",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_o_custom_Driver",
+      "sql_definition": "-- Table: t_o_custom_Driver",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_EstArrivalTime",
+      "sql_definition": "-- Table: t_e_custom_EstArrivalTime",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_TripConfirmed",
+      "sql_definition": "-- Table: t_e_custom_TripConfirmed",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_OrderEntry",
+      "sql_definition": "-- Table: t_e_custom_OrderEntry",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_TripSent",
+      "sql_definition": "-- Table: t_e_custom_TripSent",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_PlannedDelivery",
+      "sql_definition": "-- Table: t_e_custom_PlannedDelivery",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_EndPickingAutomatedPA",
+      "sql_definition": "-- Table: t_e_custom_EndPickingAutomatedPA",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_e_custom_PlannedDeliveryTime",
+      "sql_definition": "-- Table: t_e_custom_PlannedDeliveryTime",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    },
+    {
+      "table_name": "t_o_custom_OrderItemSet",
+      "sql_definition": "-- Table: t_o_custom_OrderItemSet",
+      "source_query": "",
+      "columns": [
+        {
+          "name": "ID",
+          "data_type": "Unknown",
+          "is_key": false
+        }
+      ],
+      "source_tables": []
+    }
+  ],
+  "relationships": [],
+  "extracted_at": "2026-02-17T19:55:39.397309",
+  "transformations_count": 76
+}

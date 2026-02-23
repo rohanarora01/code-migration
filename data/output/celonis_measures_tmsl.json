@@ -1,0 +1,274 @@
+{
+  "createOrReplace": {
+    "object": {
+      "database": "Celonis_Migration",
+      "table": "Celonis_Measures"
+    },
+    "table": {
+      "name": "Celonis_Measures",
+      "columns": [
+        {
+          "name": "Index",
+          "dataType": "int64",
+          "isHidden": true
+        }
+      ],
+      "measures": [
+        {
+          "name": "Active Stocks",
+          "expression": "= CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Excess Stock",
+          "expression": "= CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 60)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Idle Stock",
+          "expression": "= CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 0 AND DATEDIFF('MARD'[_CELONIS_CHANGE_DATE], TODAY(), DAY) <= 365)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Obsolete Stock",
+          "expression": "= CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 0 AND DATEDIFF('MARD'[_CELONIS_CHANGE_DATE], TODAY(), DAY) > 730) - 300",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Stock Out",
+          "expression": "= CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] = 0) + 100",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Under Stock",
+          "expression": "= CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] < 150)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Excess stock (Val.)",
+          "expression": "= [kpi_excess_stock] * 100",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Obsolete stock (Val.)",
+          "expression": "= [kpi_obsolete_stock] * 100",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Active stock (Val.)",
+          "expression": "= [kpi_active_stocks] * 100",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Under stock (Val.)",
+          "expression": "= [kpi_under_stock] * 100",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "% Expired Products",
+          "expression": "= DIVIDE(CALCULATE(COUNTA('MAKT'[MATNR]), 'MAKT'[VALID_TO] < DATE(2025, 3, 31)), COUNT('MARD'[MATNR]), 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "% Approaching Expiration ",
+          "expression": "= DIVIDE(CALCULATE(COUNTA('MAKT'[MATNR]), 'MAKT'[VALID_TO] > DATE(2025, 3, 31)), COUNT('MARD'[MATNR]), 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "# Total Stocks",
+          "expression": "= DISTINCTCOUNT('MARC'[MATNR])",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Expired Stock Value",
+          "expression": "= CALCULATE(COUNTA('MAKT'[MATNR]), 'MAKT'[VALID_TO] < DATE(2025, 3, 31)) * 1000",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "no change count",
+          "expression": "= CALCULATE(DISTINCTCOUNT('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] >= 2133 && 'Future_Sheet1'[FORECAST_DEMAND] <= 2887)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "order less count",
+          "expression": "= CALCULATE(DISTINCTCOUNT('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] < 2133)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "order more count",
+          "expression": "= CALCULATE(DISTINCTCOUNT('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] > 2887)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "order less %",
+          "expression": "= DIVIDE(CALCULATE(COUNTA('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] < 2133), COUNT('Future_Sheet1'[MATERIAL]), 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "no change %",
+          "expression": "= DIVIDE(CALCULATE(COUNTA('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] >= 2133 && 'Future_Sheet1'[FORECAST_DEMAND] <= 2887), COUNT('Future_Sheet1'[MATERIAL]), 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "order more % ",
+          "expression": "= DIVIDE(CALCULATE(COUNTA('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] > 2887), COUNT('Future_Sheet1'[MATERIAL]), 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "count material",
+          "expression": "= DISTINCTCOUNT('Future_Sheet1'[MATERIAL])",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "% Order less Recommendation",
+          "expression": "= DIVIDE(SUMX('Future_Sheet1', IF('Future_Sheet1'[FORECAST_DEMAND]\n      <\n      2133, 1, 0)), COUNTROWS('Future_Sheet1'), 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "% Order more Recommendation",
+          "expression": "= DIVIDE(SUMX('Future_Sheet1', IF('Future_Sheet1'[FORECAST_DEMAND] > 2887, 1, 0)), COUNTROWS('Future_Sheet1'), 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "# Total Forecasted Demand",
+          "expression": "= SUM('Future_Sheet1'[FORECAST_DEMAND])",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Top 10 materials",
+          "expression": "= RANKX(ALL('Future_Sheet1'[MATERIAL_DESC]), CALCULATE(SUM('Future_Sheet1'[FORECAST_DEMAND])), , DESC)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Top 10 Stores",
+          "expression": "= RANKX(ALL('Future_Sheet1'[STORE]), CALCULATE(SUM('Future_Sheet1'[FORECAST_DEMAND])), , DESC)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "% Even - Driven Demand",
+          "expression": "= DIVIDE(CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[EVENT_NEARBY] = 1), CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[EVENT_NEARBY] = 0), 0) - 1",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Weekend vs weekday",
+          "expression": "= DIVIDE(CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[DOW] IN {6, 7}), CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[DOW] IN {1, 2, 3, 4, 5}), 0) - 1",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Excess Stock Filter",
+          "expression": "= IF([kpi_excess_stock_value] > 0, 1, 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Active Stock Filter",
+          "expression": "= IF([kpi_active_stock_value] > 0, 1, 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Under Stock Filter",
+          "expression": "= IF([kpi_under_stock_value] > 0, 1, 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Filter out null values",
+          "expression": "= IF(NOT(ISBLANK('MAKT'[WAREHOUSE_ID])), 1, 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "TOP 10 MATERIALS",
+          "expression": "= IF([kpi_top_10_materials] <= 10, 1, 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Top 10 Stores",
+          "expression": "= IF([kpi_top_10_stores] <= 10, 1, 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        },
+        {
+          "name": "Nwll ex",
+          "expression": "= IF(NOT(ISBLANK('MAKT'[WAREHOUSE_ID])), 1, 0)",
+          "formatString": "General",
+          "displayFolder": "Celonis KPIs",
+          "description": "Automatically translated."
+        }
+      ],
+      "partitions": [
+        {
+          "name": "Celonis_Measures",
+          "source": {
+            "type": "calculated",
+            "expression": "= {1}"
+          }
+        }
+      ]
+    }
+  }
+}

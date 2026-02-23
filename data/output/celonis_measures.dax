@@ -1,0 +1,150 @@
+--==============================================================================
+-- CELONIS → POWER BI MIGRATION\n-- Generated: 2026-02-16 15:37:14\n-- Total Measures: 35\n--==============================================================================\n\n-- INSTRUCTIONS (Manual Method):\n-- 1. Open Power BI Desktop\n-- 2. Create a table: Home → Enter Data → type 'Data' → Load\n-- 3. Rename table to 'Celonis_Measures'\n-- 4. Go to External Tools → Tabular Editor\n-- 5. In Tabular Editor, right-click on 'Celonis_Measures' table\n-- 6. Select 'Create New' → 'Measure'\n-- 7. Copy-paste each MEASURE block below\n-- 8. Press Ctrl+S to save, then return to Power BI\n-- 9. Build your dashboard!\n\n
+--------------------------------------------------------------------------------
+-- MEASURE 1: Active Stocks\n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MARD"."LABST" > 0  THEN "MARD"."MATNR" END
+)...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Active Stocks] = \n    CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 2: Excess Stock\n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MARD"."LABST" > 2*30 THEN "MARD"."MATNR" END 
+)...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Excess Stock] = \n    CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 60)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 3: Idle Stock\n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MARD"."LABST" > 0 AND DAY("MARD"."_CELONIS_CHANGE_DATE") <=...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Idle Stock] = \n    CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 0 AND DATEDIFF('MARD'[_CELONIS_CHANGE_DATE], TODAY(), DAY) <= 365)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 4: Obsolete Stock\n-- Description: Automatically translated.\n-- Original PQL: COUNT (
+  CASE
+    WHEN
+      "MARD"."LABST"
+      >
+      0
+      AND
+  ...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Obsolete Stock] = \n    CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] > 0 AND DATEDIFF('MARD'[_CELONIS_CHANGE_DATE], TODAY(), DAY) > 730) - 300\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 5: Stock Out\n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MARD"."LABST" = 0 THEN "MARD"."MATNR" END
+) + 100...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Stock Out] = \n    CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] = 0) + 100\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 6: Under Stock\n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MARD"."LABST" < 150 THEN "MARD"."MATNR" END 
+)...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Under Stock] = \n    CALCULATE(COUNTA('MARD'[MATNR]), 'MARD'[LABST] < 150)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 7: Excess stock (Val.)\n-- Description: Automatically translated.\n-- Original PQL: KPI("kpi_excess_stock")*100...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Excess stock (Val.)] = \n    [kpi_excess_stock] * 100\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 8: Obsolete stock (Val.)\n-- Description: Automatically translated.\n-- Original PQL: KPI("kpi_obsolete_stock")*100...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Obsolete stock (Val.)] = \n    [kpi_obsolete_stock] * 100\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 9: Active stock (Val.)\n-- Description: Automatically translated.\n-- Original PQL: KPI("kpi_active_stocks")*100...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Active stock (Val.)] = \n    [kpi_active_stocks] * 100\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 10: Under stock (Val.)\n-- Description: Automatically translated.\n-- Original PQL: KPI("kpi_under_stock")*100...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Under stock (Val.)] = \n    [kpi_under_stock] * 100\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 11: % Expired Products\n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MAKT"."VALID_TO" < TO_DATE('2025-03-31',FORMAT('%Y-%m-%d'))...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[% Expired Products] = \n    DIVIDE(CALCULATE(COUNTA('MAKT'[MATNR]), 'MAKT'[VALID_TO] < DATE(2025, 3, 31)), COUNT('MARD'[MATNR]), 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 12: % Approaching Expiration \n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MAKT"."VALID_TO" > TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) ...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[% Approaching Expiration ] = \n    DIVIDE(CALCULATE(COUNTA('MAKT'[MATNR]), 'MAKT'[VALID_TO] > DATE(2025, 3, 31)), COUNT('MARD'[MATNR]), 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 13: # Total Stocks\n-- Description: Automatically translated.\n-- Original PQL: COUNT(DISTINCT "MARC"."MATNR")...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[# Total Stocks] = \n    DISTINCTCOUNT('MARC'[MATNR])\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 14: Expired Stock Value\n-- Description: Automatically translated.\n-- Original PQL: COUNT(
+  CASE WHEN "MAKT"."VALID_TO" < TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) ...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Expired Stock Value] = \n    CALCULATE(COUNTA('MAKT'[MATNR]), 'MAKT'[VALID_TO] < DATE(2025, 3, 31)) * 1000\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 15: no change count\n-- Description: Automatically translated.\n-- Original PQL: COUNT (DISTINCT CASE
+  WHEN "Future_Sheet1"."FORECAST_DEMAND" >= 2133 AND "Futur...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[no change count] = \n    CALCULATE(DISTINCTCOUNT('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] >= 2133 && 'Future_Sheet1'[FORECAST_DEMAND] <= 2887)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 16: order less count\n-- Description: Automatically translated.\n-- Original PQL: COUNT (DISTINCT CASE
+  WHEN "Future_Sheet1"."FORECAST_DEMAND" < 2133 THEN "Futur...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[order less count] = \n    CALCULATE(DISTINCTCOUNT('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] < 2133)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 17: order more count\n-- Description: Automatically translated.\n-- Original PQL: COUNT (DISTINCT CASE
+  WHEN "Future_Sheet1"."FORECAST_DEMAND" > 2887 THEN "Futur...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[order more count] = \n    CALCULATE(DISTINCTCOUNT('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] > 2887)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 18: order less %\n-- Description: Automatically translated.\n-- Original PQL: COUNT (CASE
+  WHEN "Future_Sheet1"."FORECAST_DEMAND" < 2133 THEN "Future_Sheet1"...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[order less %] = \n    DIVIDE(CALCULATE(COUNTA('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] < 2133), COUNT('Future_Sheet1'[MATERIAL]), 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 19: no change %\n-- Description: Automatically translated.\n-- Original PQL: COUNT (CASE
+  WHEN "Future_Sheet1"."FORECAST_DEMAND" >= 2133 AND "Future_Sheet1"...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[no change %] = \n    DIVIDE(CALCULATE(COUNTA('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] >= 2133 && 'Future_Sheet1'[FORECAST_DEMAND] <= 2887), COUNT('Future_Sheet1'[MATERIAL]), 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 20: order more % \n-- Description: Automatically translated.\n-- Original PQL: COUNT (CASE
+  WHEN "Future_Sheet1"."FORECAST_DEMAND" > 2887 THEN "Future_Sheet1"...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[order more % ] = \n    DIVIDE(CALCULATE(COUNTA('Future_Sheet1'[MATERIAL]), 'Future_Sheet1'[FORECAST_DEMAND] > 2887), COUNT('Future_Sheet1'[MATERIAL]), 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 21: count material\n-- Description: Automatically translated.\n-- Original PQL: count(DISTINCT "Future_Sheet1"."MATERIAL")...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[count material] = \n    DISTINCTCOUNT('Future_Sheet1'[MATERIAL])\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 22: % Order less Recommendation\n-- Description: Automatically translated.\n-- Original PQL: SUM (
+  CASE
+    WHEN
+      "Future_Sheet1"."FORECAST_DEMAND"
+      <
+     ...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[% Order less Recommendation] = \n    DIVIDE(SUMX('Future_Sheet1', IF('Future_Sheet1'[FORECAST_DEMAND]
+      <
+      2133, 1, 0)), COUNTROWS('Future_Sheet1'), 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 23: % Order more Recommendation\n-- Description: Automatically translated.\n-- Original PQL: SUM (
+  CASE
+  WHEN "Future_Sheet1"."FORECAST_DEMAND" > 2887 THEN 1 else 0
+  ...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[% Order more Recommendation] = \n    DIVIDE(SUMX('Future_Sheet1', IF('Future_Sheet1'[FORECAST_DEMAND] > 2887, 1, 0)), COUNTROWS('Future_Sheet1'), 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 24: # Total Forecasted Demand\n-- Description: Automatically translated.\n-- Original PQL: SUM("Future_Sheet1"."FORECAST_DEMAND")...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[# Total Forecasted Demand] = \n    SUM('Future_Sheet1'[FORECAST_DEMAND])\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 25: Top 10 materials\n-- Description: Automatically translated.\n-- Original PQL: INDEX_ORDER(
+    PU_SUM(
+        DOMAIN_TABLE("Future_Sheet1"."MATERIAL_DESC")...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Top 10 materials] = \n    RANKX(ALL('Future_Sheet1'[MATERIAL_DESC]), CALCULATE(SUM('Future_Sheet1'[FORECAST_DEMAND])), , DESC)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 26: Top 10 Stores\n-- Description: Automatically translated.\n-- Original PQL: INDEX_ORDER(
+    PU_SUM(
+        DOMAIN_TABLE("Future_Sheet1"."STORE"),
+     ...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Top 10 Stores] = \n    RANKX(ALL('Future_Sheet1'[STORE]), CALCULATE(SUM('Future_Sheet1'[FORECAST_DEMAND])), , DESC)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 27: % Even - Driven Demand\n-- Description: Automatically translated.\n-- Original PQL: (
+    (
+        AVG(CASE WHEN "Future_Sheet1"."EVENT_NEARBY" = 1 THEN "Future_...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[% Even - Driven Demand] = \n    DIVIDE(CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[EVENT_NEARBY] = 1), CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[EVENT_NEARBY] = 0), 0) - 1\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 28: Weekend vs weekday\n-- Description: Automatically translated.\n-- Original PQL: (
+    (
+        AVG(CASE WHEN "Future_Sheet1"."DOW" IN (6, 7) THEN "Future_She...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Weekend vs weekday] = \n    DIVIDE(CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[DOW] IN {6, 7}), CALCULATE(AVERAGE('Future_Sheet1'[FORECAST_DEMAND]), 'Future_Sheet1'[DOW] IN {1, 2, 3, 4, 5}), 0) - 1\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 29: Excess Stock Filter\n-- Description: Automatically translated.\n-- Original PQL: FILTER KPI("kpi_excess_stock_value") > 0;...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Excess Stock Filter] = \n    IF([kpi_excess_stock_value] > 0, 1, 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 30: Active Stock Filter\n-- Description: Automatically translated.\n-- Original PQL: FILTER KPI("kpi_active_stock_value") > 0;...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Active Stock Filter] = \n    IF([kpi_active_stock_value] > 0, 1, 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 31: Under Stock Filter\n-- Description: Automatically translated.\n-- Original PQL: FILTER KPI("kpi_under_stock_value") > 0;...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Under Stock Filter] = \n    IF([kpi_under_stock_value] > 0, 1, 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 32: Filter out null values\n-- Description: Automatically translated.\n-- Original PQL: FILTER (CASE WHEN BIND("MARC", "MAKT"."WAREHOUSE_ID") IS NOT NULL THEN "MARC"."M...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Filter out null values] = \n    IF(NOT(ISBLANK('MAKT'[WAREHOUSE_ID])), 1, 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 33: TOP 10 MATERIALS\n-- Description: Automatically translated.\n-- Original PQL: FILTER KPI("kpi_top_10_materials") <= 10;...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[TOP 10 MATERIALS] = \n    IF([kpi_top_10_materials] <= 10, 1, 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 34: Top 10 Stores\n-- Description: Automatically translated.\n-- Original PQL: FILTER KPI("kpi_top_10_stores") <= 10;...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Top 10 Stores] = \n    IF([kpi_top_10_stores] <= 10, 1, 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n
+
+--------------------------------------------------------------------------------
+-- MEASURE 35: Nwll ex\n-- Description: Automatically translated.\n-- Original PQL: FILTER "MAKT"."WAREHOUSE_ID" IS NOT NULL...\n--------------------------------------------------------------------------------\n\nMEASURE 'Celonis_Measures'[Nwll ex] = \n    IF(NOT(ISBLANK('MAKT'[WAREHOUSE_ID])), 1, 0)\n    DISPLAYFOLDER = "Celonis KPIs"\n

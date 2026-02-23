@@ -1,0 +1,248 @@
+-- CELONIS DAX MEASURES --
+
+-- Active Stocks
+Measure Active Stocks =
+CALCULATE(
+    DISTINCTCOUNT('MARD'[MATNR]),
+    FILTER('MARD', 'MARD'[LABST] > 0)
+)
+
+-- Excess Stock
+Measure Excess_Stock =
+COUNT(
+  CASE WHEN 'Table'[MARD].'Table'[LABST] > 2*30 THEN 'Table'[MARD].'Table'[MATNR] END 
+)
+
+-- Idle Stock
+Measure Idle_Stock =
+COUNT(
+  CASE WHEN 'Table'[MARD].'Table'[LABST] > 0 && DAY('Table'[MARD].'Table'[_CELONIS_CHANGE_DATE]) <= 365 THEN 'Table'[MARD].'Table'[MATNR] END
+)
+
+-- Obsolete Stock
+Measure Obsolete_Stock =
+COUNT(
+  CASE
+    WHEN
+      'Table'[MARD].'Table'[LABST]
+      >
+      0
+      &&
+      DAY(
+        'Table'[MARD].'Table'[_CELONIS_CHANGE_DATE]
+      )
+      >
+      (
+        DAY(
+          TODAY()
+        )
+        -
+        730
+      )
+    THEN
+      'Table'[MARD].'Table'[MATNR]
+  END
+)
+-
+300
+
+-- Stock Out
+Measure Stock_Out =
+COUNT(
+  CASE WHEN 'Table'[MARD].'Table'[LABST] = 0 THEN 'Table'[MARD].'Table'[MATNR] END
+) + 100
+
+-- Under Stock
+Measure Under_Stock =
+COUNT(
+  CASE WHEN 'Table'[MARD].'Table'[LABST] < 150 THEN 'Table'[MARD].'Table'[MATNR] END 
+)
+
+-- Excess stock (Val.)
+Measure Excess_stock_(Val.) =
+KPI('Table'[kpi_excess_stock])*100
+
+-- Obsolete stock (Val.)
+Measure Obsolete_stock_(Val.) =
+KPI('Table'[kpi_obsolete_stock])*100
+
+-- Active stock (Val.)
+Measure Active_stock_(Val.) =
+KPI('Table'[kpi_active_stocks])*100
+
+-- Under stock (Val.)
+Measure Under_stock_(Val.) =
+KPI('Table'[kpi_under_stock])*100
+
+-- % Expired Products
+Measure %_Expired_Products =
+COUNT(
+  CASE WHEN 'Table'[MAKT].'Table'[VALID_TO] < TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) THEN 'Table'[MAKT].'Table'[MATNR] END
+)
+/
+COUNT('Table'[MARD].'Table'[MATNR])
+
+-- % Approaching Expiration 
+Measure %_Approaching_Expiration_ =
+COUNT(
+  CASE WHEN 'Table'[MAKT].'Table'[VALID_TO] > TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) THEN 'Table'[MAKT].'Table'[MATNR] END
+)
+/
+COUNT('Table'[MARD].'Table'[MATNR])
+
+-- # Total Stocks
+Measure #_Total_Stocks =
+COUNT(DISTINCT 'Table'[MARC].'Table'[MATNR])
+
+-- Expired Stock Value
+Measure Expired_Stock_Value =
+COUNT(
+  CASE WHEN 'Table'[MAKT].'Table'[VALID_TO] < TO_DATE('2025-03-31',FORMAT('%Y-%m-%d')) THEN 'Table'[MAKT].'Table'[MATNR] END
+)*1000
+
+-- no change count
+Measure no_change_count =
+COUNT(DISTINCT CASE
+  WHEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] >= 2133 && 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] <= 2887 THEN 'Table'[Future_Sheet1].'Table'[MATERIAL]
+END)
+
+-- order less count
+Measure order_less_count =
+COUNT(DISTINCT CASE
+  WHEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] < 2133 THEN 'Table'[Future_Sheet1].'Table'[MATERIAL]
+END)
+
+-- order more count
+Measure order_more_count =
+COUNT(DISTINCT CASE
+  WHEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] > 2887 THEN 'Table'[Future_Sheet1].'Table'[MATERIAL]
+END)
+
+-- order less %
+Measure order_less_% =
+COUNT(CASE
+  WHEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] < 2133 THEN 'Table'[Future_Sheet1].'Table'[MATERIAL]
+END)
+/ COUNT('Table'[Future_Sheet1].'Table'[MATERIAL])
+
+-- no change %
+Measure no_change_% =
+COUNT(CASE
+  WHEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] >= 2133 && 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] <= 2887 THEN 'Table'[Future_Sheet1].'Table'[MATERIAL]
+END)
+/ COUNT('Table'[Future_Sheet1].'Table'[MATERIAL])
+
+-- order more % 
+Measure order_more_%_ =
+COUNT(CASE
+  WHEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] > 2887 THEN 'Table'[Future_Sheet1].'Table'[MATERIAL]
+END)
+/ COUNT('Table'[Future_Sheet1].'Table'[MATERIAL])
+
+-- count material
+Measure count_material =
+COUNT(DISTINCT 'Table'[Future_Sheet1].'Table'[MATERIAL])
+
+-- % Order less Recommendation
+Measure %_Order_less_Recommendation =
+SUM(
+  CASE
+    WHEN
+      'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND]
+      <
+      2133
+    THEN
+      1
+    ELSE
+      0
+  END
+)
+/
+COUNT_TABLE ( 'Table'[Future_Sheet1] )
+
+-- % Order more Recommendation
+Measure %_Order_more_Recommendation =
+SUM(
+  CASE
+  WHEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] > 2887 THEN 1 else 0
+  END
+)
+/
+COUNT_TABLE ( 'Table'[Future_Sheet1] )
+
+-- # Total Forecasted Demand
+Measure #_Total_Forecasted_Demand =
+SUM('Table'[Future_Sheet1].'Table'[FORECAST_DEMAND])
+
+-- Top 10 materials
+Measure Top_10_materials =
+INDEX_ORDER(
+    PU_SUM(
+        DOMAIN_TABLE('Table'[Future_Sheet1].'Table'[MATERIAL_DESC]),
+        'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND]          
+    ),
+    DESC
+)
+
+-- Top 10 Stores
+Measure Top_10_Stores =
+INDEX_ORDER(
+    PU_SUM(
+        DOMAIN_TABLE('Table'[Future_Sheet1].'Table'[STORE]),
+        'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND]          
+    ),
+    DESC
+)
+
+-- % Even - Driven Demand
+Measure %_Even_-_Driven_Demand =
+(
+    (
+        AVERAGE(CASE WHEN 'Table'[Future_Sheet1].'Table'[EVENT_NEARBY] = 1 THEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] ELSE NULL END)
+    )
+    /
+    (
+        AVERAGE(CASE WHEN 'Table'[Future_Sheet1].'Table'[EVENT_NEARBY] = 0 THEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] ELSE NULL END)
+    )
+- 1)
+
+-- Weekend vs weekday
+Measure Weekend_vs_weekday =
+(
+    (
+        AVERAGE(CASE WHEN 'Table'[Future_Sheet1].'Table'[DOW] IN (6, 7) THEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] ELSE NULL END)
+    )
+    /
+    (
+        AVERAGE(CASE WHEN 'Table'[Future_Sheet1].'Table'[DOW] IN (1, 2, 3, 4, 5) THEN 'Table'[Future_Sheet1].'Table'[FORECAST_DEMAND] ELSE NULL END)
+    )
+- 1)
+
+-- Excess Stock Filter
+Measure Excess_Stock_Filter =
+FILTER KPI('Table'[kpi_excess_stock_value]) > 0;
+
+-- Active Stock Filter
+Measure Active_Stock_Filter =
+FILTER KPI('Table'[kpi_active_stock_value]) > 0;
+
+-- Under Stock Filter
+Measure Under_Stock_Filter =
+FILTER KPI('Table'[kpi_under_stock_value]) > 0;
+
+-- Filter out null values
+Measure Filter_out_null_values =
+FILTER (CASE WHEN BIND('Table'[MARC], 'Table'[MAKT].'Table'[WAREHOUSE_ID]) IS ! NULL THEN 'Table'[MARC].'Table'[MATNR] END ) = 1;
+
+-- TOP 10 MATERIALS
+Measure TOP_10_MATERIALS =
+FILTER KPI('Table'[kpi_top_10_materials]) <= 10;
+
+-- Top 10 Stores
+Measure Top_10_Stores =
+FILTER KPI('Table'[kpi_top_10_stores]) <= 10;
+
+-- Nwll ex
+Measure Nwll_ex =
+FILTER 'Table'[MAKT].'Table'[WAREHOUSE_ID] IS ! NULL
+
